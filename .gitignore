@@ -1,0 +1,8 @@
+# Build output
+.build-cache/
+*.app/
+snapshots/
+.DS_Store
+
+# Settings for one Mac only
+local.env

@@ -1,0 +1,22 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        run: ./test.sh
+      - name: Build the app
+        run: ./build.sh
+      - name: Check the signature
+        run: codesign --verify --strict MacPermissionFixer.app

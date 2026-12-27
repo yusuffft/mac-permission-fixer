@@ -4,7 +4,7 @@
 
 A native macOS app that finds app permissions that look on but no longer work, explains why in plain English, and helps you repair them.
 
-![Results screen showing Broken, Not Sure and App Missing entries](docs/screenshot-results.png)
+![Short demo: a broken permission is found, explained and reset](docs/demo.gif)
 
 ## The problem
 
@@ -33,9 +33,9 @@ An app with Full Disk Access can read a lot, so you should not have to take my w
 
 ## Screenshots
 
-| Welcome | Fix sheet |
-|---|---|
-| ![Welcome screen with setup steps](docs/screenshot-welcome.png) | ![Fix sheet with plain-English explanation](docs/screenshot-fix.png) |
+| Results | Welcome | Fix sheet |
+|---|---|---|
+| ![Results screen](docs/screenshot-results.png) | ![Welcome screen with setup steps](docs/screenshot-welcome.png) | ![Fix sheet with plain-English explanation](docs/screenshot-fix.png) |
 
 ## Permissions covered
 
@@ -107,6 +107,10 @@ On one Apple silicon Mac with macOS 27.0.1, December 2026:
 - It cannot approve a permission for you. Only you can, in System Settings.
 - Programs that macOS recorded by file location are checked, but you repair them by hand. `tccutil` cannot reset them one at a time.
 - Approvals left behind by deleted apps are listed but not reset.
+
+## Report a problem
+
+Open an [issue](https://github.com/yusufftatari-tech/mac-permission-fixer/issues/new/choose) with your macOS version and what happened. For security problems, see [SECURITY.md](SECURITY.md).
 
 ## License
 

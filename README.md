@@ -1,12 +1,12 @@
 # Mac Permission Fixer
 
-[![Build and test](https://github.com/yusufftatari-tech/mac-permission-fixer/actions/workflows/ci.yml/badge.svg)](https://github.com/yusufftatari-tech/mac-permission-fixer/actions/workflows/ci.yml)
+[![Build and test](https://github.com/yusuffft/mac-permission-fixer/actions/workflows/ci.yml/badge.svg)](https://github.com/yusuffft/mac-permission-fixer/actions/workflows/ci.yml)
 
 A native macOS app that finds app permissions that look on but no longer work, explains why in plain English, and helps you repair them.
 
 ![Demo: a permission looks on but does not work. The app finds it, explains why and resets it](docs/demo.gif)
 
-[Watch it with sound](https://github.com/yusufftatari-tech/mac-permission-fixer/releases/download/v1.1/demo.mp4). The apps in the demo are made up.
+[Watch it with sound](https://github.com/yusuffft/mac-permission-fixer/releases/download/v1.1/demo.mp4). The apps in the demo are made up.
 
 ## The problem
 
@@ -16,7 +16,7 @@ This affects Screen Recording, Accessibility, Input Monitoring, Full Disk Access
 
 ## Install
 
-**Download:** get the zip from the [latest release](https://github.com/yusufftatari-tech/mac-permission-fixer/releases/latest). It is for Apple silicon Macs.
+**Download:** get the zip from the [latest release](https://github.com/yusuffft/mac-permission-fixer/releases/latest). It is for Apple silicon Macs.
 
 1. Unzip it and move Mac Permission Fixer to Applications.
 2. Open it. macOS blocks it the first time, because the app is not notarized by Apple. That needs a paid developer account.
@@ -118,7 +118,7 @@ On one Apple silicon Mac with macOS 27.0.1, December 2026. These real scans and 
 
 ## Report a problem
 
-Open an [issue](https://github.com/yusufftatari-tech/mac-permission-fixer/issues/new/choose) with your macOS version and what happened. For security problems, see [SECURITY.md](SECURITY.md).
+Open an [issue](https://github.com/yusuffft/mac-permission-fixer/issues/new/choose) with your macOS version and what happened. For security problems, see [SECURITY.md](SECURITY.md).
 
 ## License
 

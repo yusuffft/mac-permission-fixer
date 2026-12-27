@@ -20,6 +20,19 @@ enum TCCService: String, Hashable, Sendable {
         }
     }
 
+    // What System Settings calls the page for this permission. Two differ from the usual name.
+    var settingsPageName: String {
+        settingsPageName(onMacOS: ProcessInfo.processInfo.operatingSystemVersion.majorVersion)
+    }
+
+    func settingsPageName(onMacOS version: Int) -> String {
+        switch self {
+        case .screenCapture: return "Screen & System Audio Recording"
+        case .accessibility where version >= 27: return "Device Control and Data Access"
+        default: return displayName
+        }
+    }
+
     var tccutilName: String {
         switch self {
         case .screenCapture: return "ScreenCapture"

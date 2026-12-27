@@ -93,4 +93,12 @@ func runRedesignTests() async {
     for _ in 0..<200 where scanned.isScanning { try? await Task.sleep(for: .milliseconds(10)) }
     assertEqual(scanned.scanCount, 1, "T42b: one finished scan")
     assertEqual(scanned.records.count, 1, "T42c: the list is filled")
+
+    // T43: the app uses the page names that System Settings shows
+    assertEqual(TCCService.accessibility.settingsPageName(onMacOS: 27), "Device Control and Data Access", "T43a: renamed in macOS 27")
+    assertEqual(TCCService.accessibility.settingsPageName(onMacOS: 26), "Accessibility", "T43b: old name before macOS 27")
+    assertEqual(TCCService.screenCapture.settingsPageName(onMacOS: 14), "Screen & System Audio Recording", "T43c: same page name since macOS 14")
+    for service in [TCCService.allFiles, .listenEvent, .camera, .microphone] {
+        assertEqual(service.settingsPageName(onMacOS: 27), service.displayName, "T43d: \(service.displayName) keeps its name")
+    }
 }

@@ -275,9 +275,9 @@ struct ApprovalStep: View {
         }
         if appState.isDemo { return "macOS forgot the old approval. Try it: turn the switch on." }
         if appState.approval == .notYet {
-            return "Not allowed yet. Turn on \(record.appName) in System Settings. If it is not in the list, open \(record.appName) and use the feature. macOS will ask you."
+            return "Not allowed yet. In System Settings, turn on \(record.appName) under \(record.service.settingsPageName). If it is not in the list, open \(record.appName) and use the feature. macOS will ask you."
         }
-        return "macOS forgot the old approval. Turn on \(record.appName) in System Settings, then come back here."
+        return "macOS forgot the old approval. In System Settings, turn on \(record.appName) under \(record.service.settingsPageName), then come back here."
     }
 
     var body: some View {
@@ -310,7 +310,7 @@ struct ApprovalStep: View {
     }
 
     private func picture(@ViewBuilder control: () -> some View) -> some View {
-        SettingsPicture(title: record.service.displayName, appName: record.appName,
+        SettingsPicture(title: record.service.settingsPageName, appName: record.appName,
                         icon: { AppIcon(record: record, size: 34) }, control: control)
             .frame(maxWidth: 400)
     }

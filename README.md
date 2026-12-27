@@ -33,7 +33,7 @@ An app with Full Disk Access can read a lot, so you should not have to take my w
 2. For each entry that is "allowed", checks whether every installed copy of the app still matches the signature macOS recorded. If copies disagree, it says **Not Sure** instead of guessing.
 3. Shows a plain-English status for each app: **Broken**, **Not Sure**, **App Missing**, **Off**, or **Working**.
 4. Click any row, or use the arrow keys and Return, to see a full explanation and what to do next. For a broken permission, two dot patterns show the signature macOS saved next to the one the app has now. Red dots are different.
-5. For broken permissions, one click resets the permission using `tccutil` — Apple's own tool — then opens System Settings so you can approve the app again. When you come back, the app checks again and tells you if it works. macOS 27 calls the Accessibility page "Device Control and Data Access".
+5. For broken permissions, one click resets the permission using `tccutil` — Apple's own tool — then opens System Settings so you can approve the app again. When you come back, the app checks again and tells you if it works. System Settings calls the Screen Recording page "Screen & System Audio Recording", and macOS 27 calls the Accessibility page "Device Control and Data Access".
 
 ## Screenshots
 
@@ -100,7 +100,7 @@ Exit code 0 means every test passed. The tests use made-up databases and small t
 
 ## What has been tested
 
-On one Apple silicon Mac with macOS 27.0.1, December 2026. The real repair was done with version 1.0. Version 1.1 has scanned real permissions too (154 of them), and resets them the same way.
+On one Apple silicon Mac with macOS 27.0.1, December 2026. Real scans and a full real repair were done with versions 1.0 and 1.1. Version 1.1.1 only corrects the names of two System Settings pages.
 
 - A real scan of 153 permissions.
 - A full real repair of Accessibility on the test app: Working, then Broken after its signature changed, then reset, approved again and Working.

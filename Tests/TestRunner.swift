@@ -28,6 +28,7 @@ func runAllTests() async {
     runDecisionEngineTests()
     runRepairRunnerTests()
     await runDemoTests()
+    await runRedesignTests()
 }
 
 @main

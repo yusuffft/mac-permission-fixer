@@ -55,24 +55,12 @@ fi
 echo ""
 echo "[3/4] Compiling app..."
 
-SOURCES=(
-    "$PROJ/Sources/Core/Models.swift"
-    "$PROJ/Sources/Core/SignatureChecker.swift"
-    "$PROJ/Sources/Core/TCCReader.swift"
-    "$PROJ/Sources/Core/DecisionEngine.swift"
-    "$PROJ/Sources/Core/RepairRunner.swift"
-    "$PROJ/Sources/App/DataProvider.swift"
-    "$PROJ/Sources/App/AppState.swift"
-    "$PROJ/Sources/App/AppMain.swift"
-    "$PROJ/Sources/UI/StatusBadge.swift"
-    "$PROJ/Sources/UI/WelcomeView.swift"
-    "$PROJ/Sources/UI/ResultsView.swift"
-    "$PROJ/Sources/UI/FixView.swift"
-)
+SOURCES=("$PROJ"/Sources/*/*.swift)
 
 "$SWIFTC" \
     -sdk "$SDK" \
     -target "$TARGET" \
+    -O \
     -parse-as-library \
     -framework SwiftUI \
     -framework AppKit \
@@ -93,6 +81,7 @@ mkdir -p "$APP/Contents/Resources"
 cp "$BUILD/MacPermissionFixer" "$APP/Contents/MacOS/"
 cp "$PROJ/Resources/Info.plist" "$APP/Contents/"
 cp "$ICNS" "$APP/Contents/Resources/"
+cp -R "$PROJ/Resources/Sounds" "$APP/Contents/Resources/"
 
 # Ad-hoc sign
 codesign --force --deep --sign - "$APP"

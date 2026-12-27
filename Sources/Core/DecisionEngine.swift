@@ -8,7 +8,8 @@ struct DecisionEngine {
     static func classify(
         row: TCCRow,
         appPaths: (String) -> [String],
-        signatureChecker: (String, Data?) -> SignatureResult = SignatureChecker.check
+        signatureChecker: (String, Data?) -> SignatureResult = SignatureChecker.check,
+        currentRule: (String) -> Data? = SignatureChecker.currentRule
     ) -> PermissionRecord? {
 
         // Only the six services we know about, and only rows that name an app.
@@ -32,7 +33,9 @@ struct DecisionEngine {
                 status: status,
                 explanation: explanation,
                 // An unusual ID is never sent to the reset tool, so do not offer the button.
-                canRepair: status == .broken && isBundleID && isValidBundleID(bundleID)
+                canRepair: status == .broken && isBundleID && isValidBundleID(bundleID),
+                savedRule: status == .broken ? row.csreq : nil,
+                currentRule: status == .broken ? paths.first.flatMap(currentRule) : nil
             )
         }
 

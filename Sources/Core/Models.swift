@@ -81,6 +81,9 @@ struct PermissionRecord: Identifiable, Equatable {
     let status: PermissionStatus
     let explanation: String
     let canRepair: Bool
+    // Only set for broken permissions, to show what changed.
+    var savedRule: Data? = nil     // the signature rule macOS stored with the approval
+    var currentRule: Data? = nil   // the rule the installed app has now
 
     static func == (lhs: PermissionRecord, rhs: PermissionRecord) -> Bool {
         lhs.id == rhs.id

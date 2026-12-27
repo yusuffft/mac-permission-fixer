@@ -3,51 +3,38 @@ import SwiftUI
 @main
 struct MacPermissionFixerApp: App {
     @StateObject private var appState: AppState
+    @AppStorage(Sounds.settingKey) private var soundEffects = true
+    @AppStorage(Calm.settingKey) private var animations: Bool?
 
     init() {
-        let isDemo = CommandLine.arguments.contains("--demo")
-        _appState = StateObject(wrappedValue: AppState(demo: isDemo))
+        let state = AppState(demo: CommandLine.arguments.contains("--demo"))
+        state.minimumScanTime = .milliseconds(1300)
+        _appState = StateObject(wrappedValue: state)
     }
 
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        Window("Mac Permission Fixer", id: "main") {
+            RootView()
                 .environmentObject(appState)
-                .onAppear {
-                    if !appState.isDemo { appState.checkFDA() }
+                .frame(minWidth: 740, minHeight: 670)
+                .onAppear { appState.becameActive() }
+                .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+                    appState.becameActive()
                 }
-                .frame(minWidth: 700, minHeight: 540)
         }
-        .windowStyle(.titleBar)
+        .windowStyle(.hiddenTitleBar)
+        .defaultSize(width: 860, height: 680)
         .commands {
-            CommandGroup(replacing: .newItem) {}
-        }
-    }
-}
-
-struct ContentView: View {
-    @EnvironmentObject var appState: AppState
-
-    var body: some View {
-        Group {
-            if appState.isDemo {
-                ResultsView()
-                    .onAppear { appState.scan() }
-            } else if appState.hasFDA {
-                ResultsView()
-                    .onAppear {
-                        if appState.records.isEmpty && !appState.isScanning {
-                            appState.scan()
-                        }
-                    }
-            } else {
-                WelcomeView()
-            }
-        }
-        .sheet(isPresented: $appState.showFixSheet) {
-            if let record = appState.selectedRecord {
-                FixView(record: record)
-                    .environmentObject(appState)
+            CommandGroup(before: .toolbar) {
+                Button("Scan Again") { appState.scanAgain() }
+                    .keyboardShortcut("r")
+                    .disabled(!appState.canScan || appState.isScanning)
+                Toggle("Animations", isOn: Binding(
+                    get: { animations ?? !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion },
+                    set: { animations = $0 }
+                ))
+                Toggle("Sound Effects", isOn: $soundEffects)
+                Divider()
             }
         }
     }

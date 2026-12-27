@@ -10,6 +10,18 @@ enum SignatureResult: Equatable {
 }
 
 struct SignatureChecker {
+    // The rule macOS would store if the app were approved today. Nil if the app is not signed.
+    static func currentRule(appPath: String) -> Data? {
+        var code: SecStaticCode?
+        var rule: SecRequirement?
+        var data: CFData?
+        guard SecStaticCodeCreateWithPath(URL(fileURLWithPath: appPath) as CFURL, [], &code) == errSecSuccess, let code,
+              SecCodeCopyDesignatedRequirement(code, [], &rule) == errSecSuccess, let rule,
+              SecRequirementCopyData(rule, [], &data) == errSecSuccess
+        else { return nil }
+        return data as Data?
+    }
+
     // Compare the app's signature with the stored rule, without re-reading every file in the app.
     // The full check takes seconds on large apps and fails when an app has changed its own files,
     // which says nothing about its permissions. The last flag (kSecCSNoNetworkAccess, not visible

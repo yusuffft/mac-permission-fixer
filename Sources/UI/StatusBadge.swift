@@ -4,62 +4,23 @@ struct StatusBadge: View {
     let status: PermissionStatus
 
     var body: some View {
-        HStack(spacing: 5) {
-            Image(systemName: icon)
-                .font(.caption)
-                .foregroundColor(color)
-                .accessibilityHidden(true)
-            Text(label)
-                .font(.caption)
-                .fontWeight(.medium)
-                .foregroundColor(color)
-        }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
-        .background(color.opacity(0.12))
-        .background(Color(NSColor.controlBackgroundColor))  // stays readable on a selected row
-        .cornerRadius(6)
-        .accessibilityLabel("\(label) status")
-        .accessibilityValue(accessibilityDescription)
-    }
-
-    private var icon: String {
-        switch status {
-        case .broken:     return "xmark.circle.fill"
-        case .notSure:    return "questionmark.circle.fill"
-        case .appMissing: return "exclamationmark.triangle.fill"
-        case .off:        return "minus.circle"
-        case .working:    return "checkmark.circle.fill"
-        }
+        Text(status.accessibilityLabel)
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(color)
+            .padding(.horizontal, 10)
+            .frame(height: 25)
+            .background(color.opacity(0.13), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .fixedSize()
+            .accessibilityLabel("\(status.accessibilityLabel) status")
     }
 
     private var color: Color {
         switch status {
-        case .broken:     return .red
-        case .notSure:    return .orange
-        case .appMissing: return .purple
-        case .off:        return Color(NSColor.secondaryLabelColor)
-        case .working:    return .green
-        }
-    }
-
-    private var label: String {
-        switch status {
-        case .broken:     return "Broken"
-        case .notSure:    return "Not Sure"
-        case .appMissing: return "App Missing"
-        case .off:        return "Off"
-        case .working:    return "Working"
-        }
-    }
-
-    private var accessibilityDescription: String {
-        switch status {
-        case .broken:     return "Permission is broken and needs to be reset"
-        case .notSure:    return "Permission status is uncertain"
-        case .appMissing: return "App is no longer installed"
-        case .off:        return "Permission is turned off"
-        case .working:    return "Permission is working correctly"
+        case .broken:     return .adaptive(0xD70015, 0xFF6961)
+        case .notSure:    return .adaptive(0xA84B00, 0xFFB340)
+        case .appMissing: return .adaptive(0x8944AB, 0xDA8FFF)
+        case .off:        return .softInk
+        case .working:    return .adaptive(0x1B7A36, 0x4CD964)
         }
     }
 }

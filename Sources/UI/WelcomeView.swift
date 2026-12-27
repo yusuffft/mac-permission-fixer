@@ -2,145 +2,65 @@ import SwiftUI
 
 struct WelcomeView: View {
     @EnvironmentObject var appState: AppState
-    @State private var checkRanButFailed = false
+    @State private var checkedInVain = false
 
     var body: some View {
-        VStack(spacing: 0) {
-            Spacer()
+        VStack(alignment: .leading, spacing: 0) {
+            Headline(text: "One switch first.", size: 60)
 
-            // Icon + title
-            VStack(spacing: 16) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 20)
-                        .fill(LinearGradient(
-                            colors: [Color(red: 0.18, green: 0.46, blue: 0.95),
-                                     Color(red: 0.38, green: 0.26, blue: 0.84)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ))
-                        .frame(width: 80, height: 80)
-                    Image(systemName: "lock.shield.fill")
-                        .font(.system(size: 42))
-                        .foregroundColor(.white)
-                }
+            Text("Mac Permission Fixer needs Full Disk Access to read the list of permissions. It uses it for nothing else, and never goes online.")
+                .font(.system(size: 16))
+                .foregroundStyle(Color.softInk)
+                .lineSpacing(3)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: 500, alignment: .leading)
+                .padding(.top, 14)
+                .riseIn(0.18)
 
-                VStack(spacing: 6) {
-                    Text("Mac Permission Fixer")
-                        .font(.largeTitle)
-                        .fontWeight(.bold)
-                    Text("Finds apps whose permissions have broken,\nexplains why, and helps you fix them.")
-                        .font(.body)
-                        .foregroundColor(.secondary)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(nil)
-                        .fixedSize(horizontal: false, vertical: true)
+            Button {
+                appState.openSystemSettings(for: .allFiles)
+            } label: {
+                SettingsPicture(title: "Full Disk Access", appName: "Mac Permission Fixer") {
+                    Image(nsImage: NSApplication.shared.applicationIconImage).resizable()
+                } control: {
+                    SwitchLesson()
                 }
             }
+            .buttonStyle(.plain)
+            .frame(maxWidth: 500)
+            .padding(.top, 30)
+            .riseIn(0.26)
+            .accessibilityLabel("Open System Settings and turn on Full Disk Access for Mac Permission Fixer")
 
-            Spacer().frame(height: 20)
-
-            // Instructions card
-            VStack(alignment: .leading, spacing: 14) {
-                Text("How to get started")
-                    .font(.headline)
-                    .padding(.bottom, 2)
-
-                Divider()
-
-                stepRow(
-                    number: "1",
-                    title: "Open Privacy & Security Settings",
-                    detail: "Click the button below."
-                )
-                stepRow(
-                    number: "2",
-                    title: "Find Mac Permission Fixer in the list",
-                    detail: "If it is not there, click + and choose it."
-                )
-                stepRow(
-                    number: "3",
-                    title: "Toggle it on",
-                    detail: "macOS may ask to quit and reopen this app. Full Disk Access is only used to read the list of permissions."
-                )
+            HStack(spacing: 10) {
+                Button("Open System Settings") { appState.openSystemSettings(for: .allFiles) }
+                    .buttonStyle(MainButtonStyle())
+                    .keyboardShortcut(.defaultAction)
+                Button("Check Again") {
+                    appState.becameActive()
+                    withAnimation(.rise) { checkedInVain = !appState.hasFDA }
+                }
+                .buttonStyle(QuietButtonStyle())
             }
-            .padding(20)
-            .background(Color(NSColor.controlBackgroundColor))
-            .cornerRadius(12)
-            .frame(maxWidth: 460)
+            .padding(.top, 26)
+            .riseIn(0.34)
 
-            Spacer().frame(height: 16)
-
-            // Buttons
-            VStack(spacing: 10) {
-                Button {
-                    if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
-                        NSWorkspace.shared.open(url)
-                    }
-                } label: {
-                    HStack {
-                        Image(systemName: "lock.shield")
-                        Text("Open Privacy & Security Settings")
-                    }
+            VStack(alignment: .leading, spacing: 5) {
+                if checkedInVain {
+                    Text("Not on yet. If you just turned it on, quit this app and open it again.")
+                        .foregroundStyle(Color.ink)
+                        .fontWeight(.medium)
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .accessibilityLabel("Open Privacy and Security Settings to grant Full Disk Access")
-
-                Button("I turned it on. Check again") {
-                    appState.checkFDA()
-                    if !appState.hasFDA { checkRanButFailed = true }
-                }
-                .controlSize(.regular)
-                .foregroundColor(.secondary)
-                .accessibilityLabel("Check again if Full Disk Access was already granted")
-
-                if checkRanButFailed && !appState.hasFDA {
-                    HStack(spacing: 6) {
-                        Image(systemName: "exclamationmark.circle")
-                            .foregroundColor(.orange)
-                            .accessibilityHidden(true)
-                        Text("Full Disk Access is not on yet. If you just turned it on, quit this app and open it again.")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                            .multilineTextAlignment(.center)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .padding(.top, 4)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel("Full Disk Access is not on yet. If you just turned it on, quit this app and open it again.")
-                }
+                Text("Not in the list? Click + and choose the app.")
+                Text("Already on? Remove the app with \u{2212} and add it again. An update can break this approval too.")
             }
-
-            Spacer()
+            .font(.system(size: 13))
+            .foregroundStyle(Color.softInk)
+            .padding(.top, 20)
+            .riseIn(0.42)
         }
-        .padding(.horizontal, 40)
-        .padding(.vertical, 28)
-        .frame(minWidth: 620, minHeight: 540)
-    }
-
-    @ViewBuilder
-    private func stepRow(number: String, title: String, detail: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            Text(number)
-                .font(.caption)
-                .fontWeight(.bold)
-                .foregroundColor(.white)
-                .frame(width: 22, height: 22)
-                .background(Color.accentColor)
-                .clipShape(Circle())
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.callout)
-                    .fontWeight(.medium)
-                Text(detail)
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                    .lineLimit(nil)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("Step \(number): \(title). \(detail)")
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .padding(.horizontal, 64)
+        .padding(.vertical, 40)
     }
 }

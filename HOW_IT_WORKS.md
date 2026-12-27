@@ -46,15 +46,24 @@ This removes the stale permission record. The next time the app needs that permi
 | `SignatureChecker.swift` | Asks macOS whether an app still matches the stored rule |
 | `DecisionEngine.swift` | Turns those facts into one of the five results |
 | `RepairRunner.swift` | Checks the app ID, then runs `tccutil` for one app and one permission |
+| `Fingerprint.swift` | Turns a signature rule into a picture of 64 dots |
 | `AppState.swift` | Connects the logic to the screens |
+| `RootView.swift` | Decides which screen shows, and moves between them |
+| `WelcomeView.swift`, `ResultsView.swift`, `FixView.swift` | The three screens |
+| `Theme.swift` | Colours, buttons, the switch and the shared animations |
+| `Sounds.swift` | Plays the short sounds. `Resources/make_sounds.py` makes them |
 
 ## Three small changes to try alone
 
 After each one, run `./test.sh`, then `./build.sh`, and look at the app in demo mode.
 
-1. **Change some wording.** In `WelcomeView.swift`, edit "How to get started". Only the text on the first screen changes.
+1. **Change some wording.** In `WelcomeView.swift`, edit "One switch first." Only the headline on the first screen changes.
 2. **Add a sixth demo app.** In `DataProvider.swift`, copy one record inside `loadRecords()` and give it a new name. Test T14a will fail because it expects five. Update that number and explain why the test caught it.
 3. **Change the order.** In `Models.swift`, swap the `sortOrder` numbers of Not Sure and App Missing. App Missing now comes first in the list.
+
+## The dot patterns
+
+A signature rule is not readable, so the app turns it into a picture. It runs the rule through SHA-256 and uses the first 64 bits: 1 is a dark dot, 0 is a light one. The same rule always gives the same picture, and a different rule gives a different one. The dots only show *that* something changed. The app never uses them to decide if a permission is broken; macOS does that check.
 
 ## Safety
 

@@ -6,7 +6,7 @@ A native macOS app that finds app permissions that look on but no longer work, e
 
 ![Demo: a permission looks on but does not work. The app finds it, explains why and resets it](docs/demo.gif)
 
-[Watch it with sound](https://github.com/yusufftatari-tech/mac-permission-fixer/releases/download/v1.0/demo.mp4). The apps in the demo are made up.
+[Watch it with sound](https://github.com/yusufftatari-tech/mac-permission-fixer/releases/download/v1.1/demo.mp4). The apps in the demo are made up.
 
 ## The problem
 
@@ -23,6 +23,8 @@ This affects Screen Recording, Accessibility, Input Monitoring, Full Disk Access
 3. If you trust it, go to System Settings → Privacy & Security, scroll down and click **Open Anyway**.
 4. Turn on Full Disk Access for the app when it asks. It needs this to read the permission list.
 
+**Updating from an older version?** Replace the app, then remove Mac Permission Fixer from the Full Disk Access list with − and add it again with +. Its signature changed, so the old approval no longer matches. Yes, that is the same problem this app fixes.
+
 An app with Full Disk Access can read a lot, so you should not have to take my word for it. The code is short, and you can [build it yourself](#build-from-source) instead.
 
 ## How it works
@@ -30,14 +32,18 @@ An app with Full Disk Access can read a lot, so you should not have to take my w
 1. Reads the macOS TCC (Transparency, Consent, Control) permission databases.
 2. For each entry that is "allowed", checks whether every installed copy of the app still matches the signature macOS recorded. If copies disagree, it says **Not Sure** instead of guessing.
 3. Shows a plain-English status for each app: **Broken**, **Not Sure**, **App Missing**, **Off**, or **Working**.
-4. Click any row, or use the arrow keys and Return, to see a full explanation and what to do next.
-5. For broken permissions, one click resets the permission using `tccutil` — Apple's own tool — then opens System Settings so you can approve the app again. macOS 27 calls the Accessibility page "Device Control and Data Access".
+4. Click any row, or use the arrow keys and Return, to see a full explanation and what to do next. For a broken permission, two dot patterns show the signature macOS saved next to the one the app has now. Red dots are different.
+5. For broken permissions, one click resets the permission using `tccutil` — Apple's own tool — then opens System Settings so you can approve the app again. When you come back, the app checks again and tells you if it works. macOS 27 calls the Accessibility page "Device Control and Data Access".
 
 ## Screenshots
 
 | Results | Welcome | Fix sheet |
 |---|---|---|
-| ![Results screen](docs/screenshot-results.png) | ![Welcome screen with setup steps](docs/screenshot-welcome.png) | ![Fix sheet with plain-English explanation](docs/screenshot-fix.png) |
+| ![Results screen: 1 broken](docs/screenshot-results.png) | ![Welcome screen that shows which switch to turn on](docs/screenshot-welcome.png) | ![Fix sheet comparing the saved signature with the app today](docs/screenshot-fix.png) |
+
+## Motion and sound
+
+The app animates and makes small sounds. You can turn both off in the **View** menu, and sounds also with the speaker button. If Reduce Motion is on in System Settings, the animations are off until you turn them on in the View menu.
 
 ## Permissions covered
 
@@ -67,7 +73,7 @@ An app with Full Disk Access can read a lot, so you should not have to take my w
 open MacPermissionFixer.app --args --demo
 ```
 
-Demo mode shows five made-up apps (all five statuses) and never changes anything on your Mac.
+Demo mode shows five made-up apps (all five statuses) and never changes anything on your Mac. You can go through the whole repair, including the switch at the end.
 
 Requires macOS 14 or later and Apple's Command Line Tools (`xcode-select --install`).
 
@@ -94,7 +100,7 @@ Exit code 0 means every test passed. The tests use made-up databases and small t
 
 ## What has been tested
 
-On one Apple silicon Mac with macOS 27.0.1, December 2026:
+On one Apple silicon Mac with macOS 27.0.1, December 2026. These real scans and repairs were done with version 1.0. Version 1.1 has a new design, but finds and resets permissions the same way.
 
 - A real scan of 153 permissions.
 - A full real repair of Accessibility on the test app: Working, then Broken after its signature changed, then reset, approved again and Working.

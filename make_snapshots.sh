@@ -21,17 +21,10 @@ echo "[1/2] Compiling snapshot runner..."
 
 # Note: AppMain.swift is excluded so there is no @main conflict.
 SOURCES=(
-    "$PROJ/Sources/Core/Models.swift"
-    "$PROJ/Sources/Core/SignatureChecker.swift"
-    "$PROJ/Sources/Core/TCCReader.swift"
-    "$PROJ/Sources/Core/DecisionEngine.swift"
-    "$PROJ/Sources/Core/RepairRunner.swift"
+    "$PROJ"/Sources/Core/*.swift
     "$PROJ/Sources/App/DataProvider.swift"
     "$PROJ/Sources/App/AppState.swift"
-    "$PROJ/Sources/UI/StatusBadge.swift"
-    "$PROJ/Sources/UI/WelcomeView.swift"
-    "$PROJ/Sources/UI/ResultsView.swift"
-    "$PROJ/Sources/UI/FixView.swift"
+    "$PROJ"/Sources/UI/*.swift
     "$PROJ/Resources/make_snapshots.swift"
 )
 

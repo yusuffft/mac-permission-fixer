@@ -62,6 +62,20 @@ struct LiveDataProvider: DataProvider {
 }
 
 struct DemoDataProvider: DataProvider {
+    // The same permission after the user has allowed the app again.
+    static func approved(_ record: PermissionRecord) -> PermissionRecord {
+        PermissionRecord(
+            id: UUID(),
+            service: record.service,
+            appBundleID: record.appBundleID,
+            appName: record.appName,
+            appPath: record.appPath,
+            status: .working,
+            explanation: "\(record.appName) has \(record.service.displayName) turned on, and its signature matches what macOS recorded. This permission should work.",
+            canRepair: false
+        )
+    }
+
     func scan() -> ScanResult {
         ScanResult(records: loadRecords().sortedForDisplay(), warning: nil)
     }
@@ -71,51 +85,53 @@ struct DemoDataProvider: DataProvider {
             PermissionRecord(
                 id: UUID(),
                 service: .screenCapture,
-                appBundleID: "com.example.brokenapp",
-                appName: "BrokenApp",
-                appPath: "/Applications/BrokenApp.app",
+                appBundleID: "com.example.framely",
+                appName: "Framely",
+                appPath: "/Applications/Framely.app",
                 status: .broken,
-                explanation: "BrokenApp has Screen Recording turned on, but its signature no longer matches what macOS recorded. This can happen after an update. Removing the old approval lets you approve it again.",
-                canRepair: true
+                explanation: "Framely has Screen Recording turned on, but its signature no longer matches what macOS recorded. This can happen after an update. Removing the old approval lets you approve it again.",
+                canRepair: true,
+                savedRule: Data("Framely, before the update".utf8),
+                currentRule: Data("Framely, after the update".utf8)
             ),
             PermissionRecord(
                 id: UUID(),
                 service: .accessibility,
-                appBundleID: "com.example.unsureapp",
-                appName: "UnsureApp",
-                appPath: "/Applications/UnsureApp.app",
+                appBundleID: "com.example.notely",
+                appName: "Notely",
+                appPath: "/Applications/Notely.app",
                 status: .notSure,
-                explanation: "UnsureApp has Accessibility turned on, but macOS stored no signature to compare it with. If it does not work, turn it off and on in System Settings.",
+                explanation: "Notely has Accessibility turned on, but macOS stored no signature to compare it with. If it does not work, turn it off and on in System Settings.",
                 canRepair: false
             ),
             PermissionRecord(
                 id: UUID(),
                 service: .camera,
-                appBundleID: "com.example.missingapp",
-                appName: "com.example.missingapp",
+                appBundleID: "com.example.oldapp",
+                appName: "com.example.oldapp",
                 appPath: nil,
                 status: .appMissing,
-                explanation: "macOS has Camera turned on for com.example.missingapp, but the app could not be found on this Mac. It was probably deleted or moved.",
+                explanation: "macOS has Camera turned on for com.example.oldapp, but the app could not be found on this Mac. It was probably deleted or moved.",
                 canRepair: false
             ),
             PermissionRecord(
                 id: UUID(),
                 service: .microphone,
-                appBundleID: "com.example.offapp",
-                appName: "OffApp",
-                appPath: "/Applications/OffApp.app",
+                appBundleID: "com.example.tilebar",
+                appName: "Tilebar",
+                appPath: "/Applications/Tilebar.app",
                 status: .off,
-                explanation: "OffApp has Microphone turned off. It was either denied or never approved.",
+                explanation: "Tilebar has Microphone turned off. It was either denied or never approved.",
                 canRepair: false
             ),
             PermissionRecord(
                 id: UUID(),
                 service: .allFiles,
-                appBundleID: "com.example.workingapp",
-                appName: "WorkingApp",
-                appPath: "/Applications/WorkingApp.app",
+                appBundleID: "com.example.papertrail",
+                appName: "Papertrail",
+                appPath: "/Applications/Papertrail.app",
                 status: .working,
-                explanation: "WorkingApp has Full Disk Access turned on, and its signature matches what macOS recorded. This permission should work.",
+                explanation: "Papertrail has Full Disk Access turned on, and its signature matches what macOS recorded. This permission should work.",
                 canRepair: false
             )
         ]

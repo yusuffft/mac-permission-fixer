@@ -160,19 +160,10 @@ echo ""
 echo "[5/5] Compiling test runner..."
 
 SOURCES=(
-    "$PROJ/Sources/Core/Models.swift"
-    "$PROJ/Sources/Core/SignatureChecker.swift"
-    "$PROJ/Sources/Core/TCCReader.swift"
-    "$PROJ/Sources/Core/DecisionEngine.swift"
-    "$PROJ/Sources/Core/RepairRunner.swift"
+    "$PROJ"/Sources/Core/*.swift
     "$PROJ/Sources/App/DataProvider.swift"
     "$PROJ/Sources/App/AppState.swift"
-    "$PROJ/Tests/DemoTests.swift"
-    "$PROJ/Tests/SignatureTests.swift"
-    "$PROJ/Tests/TCCReaderTests.swift"
-    "$PROJ/Tests/DecisionEngineTests.swift"
-    "$PROJ/Tests/RepairRunnerTests.swift"
-    "$PROJ/Tests/TestRunner.swift"
+    "$PROJ"/Tests/*.swift
 )
 
 "$SWIFTC" \

@@ -32,7 +32,7 @@ func runDemoTests() async {
     let fake = FakeRepairRunner()
     let live = AppState(demo: false, repairRunner: fake, openURL: { opened.append($0) })
     if let brokenRecord { await live.repair(record: brokenRecord) }
-    assertEqual(fake.lastBundleID, "com.example.brokenapp", "T18b: real mode passes the chosen app to the repair")
+    assertEqual(fake.lastBundleID, "com.example.framely", "T18b: real mode passes the chosen app to the repair")
     assertEqual(opened.count, 1, "T18c: real mode opens System Settings after success")
     fake.result = .toolFailed(1)
     if let brokenRecord { await live.repair(record: brokenRecord) }

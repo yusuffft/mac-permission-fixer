@@ -100,7 +100,7 @@ Exit code 0 means every test passed. The tests use made-up databases and small t
 
 ## What has been tested
 
-On one Apple silicon Mac with macOS 27.0.1, December 2026. These real scans and repairs were done with version 1.0. Version 1.1 has a new design, but finds and resets permissions the same way.
+On one Apple silicon Mac with macOS 27.0.1, December 2026. The real repair was done with version 1.0. Version 1.1 has scanned real permissions too (154 of them), and resets them the same way.
 
 - A real scan of 153 permissions.
 - A full real repair of Accessibility on the test app: Working, then Broken after its signature changed, then reset, approved again and Working.

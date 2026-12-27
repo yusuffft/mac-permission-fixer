@@ -4,7 +4,9 @@
 
 A native macOS app that finds app permissions that look on but no longer work, explains why in plain English, and helps you repair them.
 
-![Short demo: a broken permission is found, explained and reset](docs/demo.gif)
+![Demo: a permission looks on but does not work. The app finds it, explains why and resets it](docs/demo.gif)
+
+[Watch it with sound](https://github.com/yusufftatari-tech/mac-permission-fixer/releases/download/v1.0/demo.mp4). The apps in the demo are made up.
 
 ## The problem
 
